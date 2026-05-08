@@ -1,0 +1,2841 @@
+[General]
+SyntaxVersion=2
+BeginHotkey=104
+BeginHotkeyMod=2
+PauseHotkey=0
+PauseHotkeyMod=0
+StopHotkey=123
+StopHotkeyMod=2
+RunOnce=1
+EnableWindow=
+MacroID=eff9b745-bb43-456b-8a96-407af3d7bb32
+Description=杂项快捷键ctrl+8
+Enable=1
+AutoRun=0
+[Repeat]
+Type=0
+Number=1
+[SetupUI]
+Type=2
+QUI=
+[Relative]
+SetupOCXFile=
+[Comment]
+
+[Script]
+Set dm = createobject("dm.dmsoft")
+base_path = dm.GetBasePath()
+dm_ret = dm.SetPath(base_path)
+dm_ret = dm.SetDict(0, "汉字加英文加数字宋体10号常规.txt")
+Delay 100
+
+/*
+MessageBox "先按Ctrl+num8" & vbcrlf &_
+ "按`鼠标点到经营内发货"& vbcrlf &_
+ "按0鼠标点到销售单自定义4" & vbcrlf &_
+ "按1逐行点击销售量" & vbcrlf &_
+ "按2经营历程下摘要改成现金" & vbcrlf &_
+ "按3,微信里的微笑-按1握手按2尴尬" & vbcrlf &_
+ "按4 在管家婆下双击行号边的三角形" & vbcrlf &_ 
+ "按5,空缺" & vbcrlf &_ 
+ "按6,空缺" & vbcrlf &_ 
+ "按7，空缺" & vbcrlf &_
+ "按8,鼠标点到摘要栏" & vbcrlf &_
+ "按9,鼠标点击附加说明栏" & vbcrlf &_
+ "按71，修改仓库" & vbcrlf &_
+ "按72，和ctrl加2一样但是搜得是备注栏和附一栏" & vbcrlf &_
+ "按73，在ctrl_2出结果后弹窗unlike" & vbcrlf &_
+ "按74，在微信聊天记录里搜索" & vbcrlf &_ 
+ "按75，所选消除在统计之外" & vbcrlf &_ 
+ "按76，在ctrl_2出结果后再进行二次搜索" & vbcrlf &_ 
+ "按77再加7，自动微信收款" & vbcrlf &_ 
+ "按78,弹出唐尧剑进货" & vbcrlf &_  
+ "按79,sql查询中将选中的改为正方形" & vbcrlf &_  
+ "按50,客户商品编号-编辑" & vbcrlf &_
+ "按51,客户商品编号-查看" & vbcrlf &_
+ "按52修改仓库为厂里" & vbcrlf &_
+ "按53,库存*定三拆包值" & vbcrlf &_
+ "按54,4月销售乘定三拆包值" & vbcrlf &_
+ "按55,将微信聊天窗口置顶" & vbcrlf &_
+ "按56,点击销售单里的库2"& vbcrlf &_
+ "按57,模糊搜索商品全名"& vbcrlf &_
+ "按58，连续复制明细到销售单"& vbcrlf &_
+ "按59，移动到定4栏"& vbcrlf &_
+ "按大键盘1在摘要里写下临时欠帐"& vbcrlf &_
+ "按大键盘`用万能查询找出摘要里写有临时欠帐的单据"& vbcrlf &_
+ "按61批量修改商品存放位置"& vbcrlf &_
+ "按62批量修改商品产地"& vbcrlf &_
+ "按66标签机的打印"& vbcrlf &_
+ "按67分割发货信息的电话号码并提取"
+
+*/
+
+Key = WaitKey()
+If Key = 97 Then //小键盘1
+	TracePrint "运行到销量下面的三个点号"
+	Call 销量下面的三个点号//销量下面的三个点号
+ElseIf key = 96 Then//小键盘0
+	TracePrint "运行到鼠标点到销售单自定义4"
+	Call 鼠标点到销售单自定义4
+ElseIf key = 192 Then //大键盘~(1的左边)
+	Call 鼠标点到经营历程筛选的发货
+//ElseIf key = 111 Then // “/”
+//Call 标签机的打印
+ElseIf key = 98 Then //小键盘2
+Call 盼盼2//按2经营历程下摘要改成现金
+ElseIf key = 49 Then //大键盘上的1
+Call 在摘要里写下临时欠帐
+//ElseIf key = 192 Then //大键盘上的`
+//Call 用万能查询找出摘要里写有临时欠帐的单据
+
+ElseIf key = 99 Then //3
+Call 微信里的微笑
+
+ElseIf key = 100 Then//4
+Call 在管家婆下双击行号边的三角形
+
+ElseIf key = 101 Then//5展开项
+Key = WaitKey()
+If key = 97 Then //按51
+Call 按51看客户的商品编号//按51
+ElseIf key = 98 Then//按52
+Call 修改仓库为厂里//按52
+ElseIf key = 99 Then//按53
+Call 库存乘定三拆包值//按53
+ElseIf key = 100 Then//按54
+Call 四月销售乘定三拆包值//按54
+ElseIf key = 96 Then//按50
+Call 产品多编号编辑可输对方的名称//按50
+ElseIf key = 101 Then//按55
+Call 将微信聊天窗口置顶//按55
+ElseIf key = 102 Then//按56
+Call 点击销售单里的库2//按56
+ElseIf key = 103 Then//按57
+//Call 模糊搜索商品全名//按57
+	ExitScript
+ElseIf key = 104 Then//按58
+Call 连续复制明细到销售单//按58
+ElseIf key = 105 Then//按59
+//Call 移动到定4栏//按59
+ExitScript
+
+End If
+
+ElseIf key = 102 Then //6展开项
+Key = WaitKey()
+If key = 97 Then //按61
+Call 批量修改商品存放位置//按61
+ElseIf key = 98 Then//按62
+Call 批量修改商品产地//按62
+ElseIf key = 102 Then//按66
+Call 标签机的打印//按66
+ElseIf key = 103 Then//按67
+Call 分割发货信息的电话号码并提取//按67
+
+End If
+
+
+ElseIf key = 104 Then //8
+Call 鼠标点到摘要栏
+
+ElseIf key = 105 Then //9
+Call 鼠标点到附加说明栏
+
+ElseIf key = 103 Then //7
+Key = WaitKey()
+If key = 97 Then //按71
+Call 修改仓库
+ElseIf key = 98 Then //按72
+//Call 将备注里的复制到附加说明里
+Call 和ctrl加2一样但是搜得是备注栏和附一栏
+ElseIf key = 99 Then //按73
+//Call 将进货单复制到进货订单2//已取消但没有删掉
+Call 在ctrl_2出结果后弹窗unlike
+ElseIf key = 100 Then //按74
+Call 在微信聊天记录里搜索
+ElseIf key = 101 Then //按75
+Call 所选消除在统计之外
+ElseIf key = 102 Then//按76
+Call 在ctrl_2出结果后再进行二次搜索
+//Call 在经营历程中调出完工单 现在这个作废了
+
+ElseIf key = 103 Then //按77
+Call 微信收款
+ElseIf key = 104 Then //按78
+//Call 弹出唐尧剑进货
+	ExitScript
+ElseIf key = 105 Then //按79
+Call sql查询中将选中的改为正方形
+//ElseIf key = 101 Then //按75
+//Call 产品多编号编辑可输对方的名称
+End If
+End If
+
+ExitScript 
+
+
+Sub 在ctrl_2出结果后弹窗unlike
+a115 = InputBox("输入unlike")
+//Call Plugin.Sys.SetCLB(a115)
+//title2 = "where ptype.pfullname <> '" & a115 & "' and "
+title2 = "where ptype.pfullname NOT LIKE '%" & a115 & "%' and "
+hwnd846 = dm.FindWindowSuper("ISQLWWindowClass", 9, 0, "DimensionEdit", 2, 0)//找出要输入到的查询窗口
+TracePrint hwnd846
+//title = dm.GetWindowTitle(hwnd846)
+title = Plugin.Window.GetTextEx(hwnd846, 1)
+MyString = Replace(title, "where", title2)
+TracePrint MyString
+//MessageBox MyString
+Call Plugin.lxj_Plug.lxj_SendString(hwnd846, MyString)
+Delay 100
+KeyPress "F5", 1
+
+dsks = 1
+Do Until www = 5 or dsks = 600
+
+dm_ret = dm.FindPic(30,85,1277,662, "SQL里的商品全名.bmp", "000000",1, 0, X435, Y435)
+If X435 > 0 and Y435 > 0 Then 
+	MoveTo x435+25, y435+25
+	LeftClick 1
+	MoveTo x435, y435-25
+	www = 5
+	TracePrint "找到了"
+	
+End If
+Delay 10
+dsks = dsks + 1
+Loop	
+	
+	
+	
+	
+End Sub
+
+Sub 在ctrl_2出结果后再进行二次搜索
+//dm_ret = dm.FindColor(4, 144, 1271, 716, "3399ff-000000", 1.0, 0, intx1, intY1)
+//dm_ret = dm.FindPic(35, 166, 1092, 504, "SQL里的商品全名.bmp", "000000", 0.9, 1, X, Y)
+//If x > 0 and y > 0 and intx1 > 0 and inty1 > 0 Then 
+//MoveTo x + 20, inty1 + 5
+//LeftClick 1
+//Delay 50
+//KeyDown 17, 1
+//KeyPress 67, 1
+//KeyUp 17, 1
+//Delay 50
+//Clipboard = Plugin.Sys.GetCLB()
+//a115 = Left(Clipboard, len(Clipboard) - 2)
+//TracePrint a115
+a115 = InputBox("二次搜索")
+//Call Plugin.Sys.SetCLB(a115)
+//title2 = "where ptype.pfullname <> '" & a115 & "' and "
+title2 = "where ptype.pfullname LIKE '%" & a115 & "%' and "
+hwnd846 = dm.FindWindowSuper("ISQLWWindowClass", 9, 0, "DimensionEdit", 2, 0)//找出要输入到的查询窗口
+TracePrint hwnd846
+//title = dm.GetWindowTitle(hwnd846)
+title = Plugin.Window.GetTextEx(hwnd846, 1)
+MyString = Replace(title, "where", title2)
+TracePrint MyString
+//MessageBox MyString
+Call Plugin.lxj_Plug.lxj_SendString(hwnd846, MyString)
+Delay 100
+KeyPress "F5", 1
+
+dsks = 1
+Do Until www = 5 or dsks = 600
+
+dm_ret = dm.FindPic(30,85,1277,662, "SQL里的商品全名.bmp", "000000",1, 0, X435, Y435)
+If X435 > 0 and Y435 > 0 Then 
+	MoveTo x435+25, y435+25
+	LeftClick 1
+	MoveTo x435, y435-25
+	www = 5
+	TracePrint "找到了"
+	
+End If
+Delay 10
+dsks = dsks + 1
+Loop
+	
+//End If
+	
+End Sub
+
+
+
+Sub 所选消除在统计之外
+	
+dm_ret = dm.FindColor(4, 144, 1271, 716, "3399ff-000000", 1.0, 0, intx1, intY1)
+dm_ret = dm.FindPic(35, 166, 1092, 504, "SQL里的商品全名.bmp", "000000", 0.9, 1, X, Y)
+If x > 0 and y > 0 and intx1 > 0 and inty1 > 0 Then 
+	MoveTo x + 20, inty1 + 5
+	LeftClick 1
+	Delay 50
+	KeyDown 17, 1
+	KeyPress 67, 1
+	KeyUp 17, 1
+	Delay 50
+	Clipboard = Plugin.Sys.GetCLB()
+	a115 = Left(Clipboard, len(Clipboard) - 2)
+	TracePrint a115
+	//Call Plugin.Sys.SetCLB(a115)
+	title2 = "where ptype.pfullname <> '" & a115 & "' and "
+	hwnd846 = dm.FindWindowSuper("ISQLWWindowClass", 9, 0, "DimensionEdit", 2, 0)//找出要输入到的查询窗口
+	TracePrint hwnd846
+	//title = dm.GetWindowTitle(hwnd846)
+	title = Plugin.Window.GetTextEx(hwnd846, 1)
+	MyString = Replace(title, "where", title2)
+	TracePrint MyString
+	//MessageBox MyString
+	Call Plugin.lxj_Plug.lxj_SendString(hwnd846, MyString)
+	Delay 100
+	KeyPress "F5", 1
+	dsks = 1
+Do Until www = 5 or dsks = 600
+
+dm_ret = dm.FindPic(30,85,1277,662, "SQL里的商品全名.bmp", "000000",1, 0, X435, Y435)
+If X435 > 0 and Y435 > 0 Then 
+	MoveTo x435+25, y435+25
+	LeftClick 1
+	MoveTo x435, y435-25
+	www = 5
+	TracePrint "找到了"
+	
+End If
+Delay 10
+dsks = dsks + 1
+Loop
+	
+End If
+
+End Sub
+
+
+
+
+Sub 鼠标点到经营历程筛选的发货
+//按大键盘的 ~ (1的左边) 来启动这个
+SetSimMode 2
+MoveTo 630, 261
+LeftClick 1
+Delay 300
+KeyDown 18, 1
+KeyPress 34, 1
+KeyUp 18, 1
+
+End Sub
+
+
+
+Sub 鼠标点到销售单自定义4
+Delay 10
+MoveTo 696, 204
+LeftClick 1
+Delay 10
+KeyPress "End", 1
+
+
+End Sub
+
+
+
+Sub 批量修改商品存放位置
+L = InputBox("输入货架栏信息")
+Delay 200
+
+For i = 1 To 50
+
+Call 修改商品名
+
+Do
+Delay 300
+dm_ret = dm.FindPic(299, 89, 533, 205, "商品信息111无平滑.bmp", "000000", 0.9, 1, X1, Y1)
+
+If x1 > 0 and y1 > 0 Then 
+
+Goto 盼1
+
+End If
+Loop
+
+Rem 盼1
+Delay 200
+
+b1 = Plugin.sys.GetCLB()'仅限字串
+If b1 = "" Then 
+EndScript	
+End If
+
+Delay 300
+KeyDown 16, 1
+KeyPress 38, 1
+KeyUp 16, 1
+Delay 200
+//KeyDown 17, 1
+//KeyPress 67, 1
+//KeyUp 17, 1
+//Delay 200
+Call Plugin.Sys.SetCLB("")
+Delay 100
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 100 
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+
+If b1 = a1 Then 
+
+MoveTo 539, 390
+LeftClick 1
+Delay 500
+KeyPress "BackSpace", 15
+Delay 500
+SayString L
+Delay 300
+KeyDown 17, 1
+KeyDown 18, 1
+KeyPress 90, 1
+KeyUp 18, 1
+KeyUp 17, 1
+Delay 300
+KeyPress "Esc", 1
+Delay 300
+KeyPress "Esc", 1
+Delay 800
+KeyPress "Down", 1
+Delay 300	
+End If
+
+
+Next
+
+
+
+
+
+
+
+
+
+
+
+	
+End Sub
+
+sub 按51看客户的商品编号
+Call 这是复制售销单位
+a2 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a2
+Delay 200
+MoveTo 245, 32
+LeftClick 1
+Delay 300
+MoveTo 289, 358
+LeftClick 1
+Delay 300
+KeyDown 17, 1
+KeyPress 86, 1
+KeyUp 17, 1
+Delay 300
+KeyPress "Enter", 1
+MoveTo 37, 721
+LeftClick 1
+Delay 300
+MoveTo 372, 254
+LeftDoubleClick 1
+Delay 500
+LeftDoubleClick 1
+
+
+End Sub
+
+
+Sub 产品多编号编辑可输对方的名称
+Delay 100
+Call 点击三角形所在行的商品全名置位
+Delay 100
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+Call 这是复制售销单位
+a2 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a2
+Delay 200
+MoveTo 245, 32
+LeftClick 1
+Delay 300
+MoveTo 289, 358
+LeftClick 1
+Delay 300
+KeyDown 17, 1
+KeyPress 86, 1
+KeyUp 17, 1
+Delay 300
+KeyPress "Enter", 1
+MoveTo 37, 721
+LeftClick 1
+Delay 300
+MoveTo 644, 235
+LeftClick 1
+Delay 300
+Do 
+dm_ret = dm.FindPic(10, 177, 1252, 382, "商品全名1.bmp", "000000", 0.9, 3, intX0712, intY0712)
+If intx0712 > 0 and intY0712 > 0 Then 
+goto 盼0712 	
+End If 
+Loop 
+Rem 盼0712
+MoveTo intX0712+140, intY0712+9
+LeftClick 1
+Delay 300
+SayString a1
+Delay 100
+KeyPress "Enter", 1
+Delay 300
+Rem 盼07121505
+Call 点击三角形所在行的商品全名置位
+Delay 200
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+a3 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a3
+If a1 = a3 Then 
+LeftDoubleClick 1
+Else 
+MoveTo intX0712 + 140 + 33, intY0712 + 9 + 2
+LeftClick 1
+Goto 盼07121505
+ 
+	
+End If
+
+
+
+End sub
+
+Sub 弹出唐尧剑进货
+
+dm_ret = dm.FindPic(768,0,1269,216,"管家婆辉煌2.bmp", "000000", 0.9, 0, intX, intY)
+If intX >= 0 and intY >= 0 Then 
+Delay 200
+MoveTo 39, 157
+LeftClick 1
+Delay 300
+KeyPress "F1", 1
+Delay 300
+KeyPress "Enter", 1
+Delay 2000
+
+dm_ret = dm.FindPic(93, 57, 1005, 306, "唐尧.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+Goto 盼盼3
+Else
+Delay 500
+MoveTo 642, 231
+LeftClick 1
+Delay 500
+
+End If
+
+
+Rem 盼盼3
+
+dm_ret = dm.FindPic(6,169,1244,436, "产地图片.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+dm_ret = dm.FindPic(93, 57, 1005, 306, "唐尧.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+End If
+
+Else 
+MoveTo 330, 443
+RightClick 1
+
+Delay 1000
+dm_ret = dm.FindPic(84,251,1025,663, "显示设置菜单图片.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+Delay 800
+dm_ret = dm.FindPic(51,4,1193,717, "增加一列.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+Delay 800
+dm_ret = dm.FindPic(51,4,1193,717, "商品图片.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+Delay 800
+dm_ret = dm.FindPic(51,4,1193,717, "产地2.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+Delay 800
+dm_ret = dm.FindPic(93, 57, 1005, 306, "唐尧.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+End If
+
+
+
+End if
+End if
+End if
+Else 
+
+dm_ret = dm.FindPic(44, 12, 1233, 701, "增加一列.bmp", "000000", 0.9, 0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+
+
+
+
+
+
+
+
+End If
+End If	
+End If
+ 
+End If	
+End Sub  
+
+
+
+Sub 拆长的双头
+dm_ret = dm.SetDict(0, "汉字加英文加数字宋体10号常规.txt")
+dm_ret = dm.FindPic(12, 176, 613, 595, "商品全名.bmp", "000000", 0.9, 0, intX, intY)
+If intX >= 0 and intY >= 0 Then
+MoveTo intx, inty
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1 
+End If
+Delay 200
+KeyPress "F6", 1
+Delay 1000
+
+dm_ret = dm.FindStr(305, 157, 737, 454, "厂里", "000080-000000|ffff7f-000000", 1.0, intX, intY)
+MoveTo intx, inty
+LeftClick 1
+Delay 800
+
+dm_ret = dm.FindColor(305, 157, 737, 454, "008040", 1.0, 5, intX, intY)
+dm_ret = dm.FindColor(305, 157, 737, 454, "008040", 1.0, 6, intX1, intY1)
+dm_ret = dm.FindColor(305, 157, 737, 454, "008040", 1.0, 7, intX2, intY2)
+dm_ret = dm.FindColor(305, 157, 737, 454, "008040", 1.0, 8, intX3, intY3)
+Delay 50
+dm_ret = dm.FindPic(0,192,889,548, "库存数量.bmp", "000000", 0.9, 1, intX12, intY12)
+
+dm_ret = dm.FindColor(0, 0, intX12, intY12, "000000-000000", 1.0, 3, intX13, intY13)
+
+dm_ret = dm.FindColor(intX12, 0, 1279, intY12, "000000-000000", 1.0, 1, intX14, intY14)
+
+s7 = dm.Ocr(intx13, inty, intx14, inty3, "000080-000000|ffff7f-000000", 1.0)
+
+TracePrint s7
+Delay 50
+If s7 > 0 Then 
+
+
+
+
+
+
+	
+End If
+
+
+
+
+
+
+
+
+
+
+
+	
+End Sub
+
+
+Sub 微信收款
+
+dm_ret = dm.FindPic(150,155,1130,655, "微信收款.bmp", "000000", 1, 1, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx, inty
+LeftClick 1
+End If
+
+Do
+
+dm_ret = dm.FindPic(150,155,1130,655, "微信收款2.bmp", "000000", 1, 1, intX1, intY1)
+If intx1 > 0 and inty1 > 0 Then 
+MoveTo intx1+84, inty1+233
+LeftClick 1
+Goto a20181124
+End if
+Loop 
+Rem a20181124
+
+
+Do
+dm_ret = dm.FindPic(150,155,1130,655, "微信收款3.bmp", "000000", 1, 1, intX2, intY2)
+If intx2 > 0 and inty2 > 0 Then 
+Goto a201811221114
+End if
+Loop
+
+Rem a201811221114
+KeyPress "Esc", 1
+Delay 100
+KeyPress "BackSpace", 1
+Delay 100
+KeyPress "BackSpace", 1
+Delay 100
+SayString "收到，谢谢"
+
+	
+End Sub
+
+
+
+Sub 在经营历程中调出完工单
+Delay 300
+SetSimMode 2
+KeyDown 17, 1
+KeyPress 90, 1
+KeyUp 17, 1
+Delay 300
+MoveTo 767, 346
+LeftClick 1
+Delay 150
+SayString "委外加工完工单"
+KeyPress "Enter", 2
+Delay 150
+MoveTo 456, 524
+LeftClick 1
+Delay 150
+KeyPress "Down", 1
+Delay 150
+KeyDown 17, 1
+KeyDown 18, 1
+KeyPress 90, 1
+KeyUp 18, 1
+KeyUp 17, 1
+
+End sub
+
+
+
+
+Sub 在微信聊天记录里搜索
+KeyPress "BackSpace", 2
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信下微笑边的文件传输1.bmp", "000000", 1.0, 1, intX, intY)
+If intx > 0 and intY > 0 Then 
+TracePrint "2154112"
+MoveTo intx+74, inty + 6
+LeftClick 1
+Delay 100
+KeyPress "Tab", 1
+
+TracePrint "112"
+ExitScript
+End If
+
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信下微笑边的文件传输2.bmp", "000000", 1.0, 1, intX, intY)
+
+If intx > 0 and intY > 0 Then 
+MoveTo intx+74, inty + 6
+LeftClick 1
+Delay 100
+KeyPress "Tab", 1
+TracePrint "119"
+ExitScript
+End If
+
+
+
+
+
+
+
+
+
+End sub
+
+
+
+Sub 将进货单复制到进货订单2
+l = inputbox("输入循环次数")
+
+dm_ret = dm.FindPic(0, 157, 274, 282, "文字库存彩色的.bmp", "000000", 0.9, 1, intX88, intY88)
+If intx88 > 0 and inty88 > 0 Then
+
+For i = 1 To L
+	
+Delay 500
+Call 将进货单复制到进货订单3
+KeyDown "Ctrl", 1
+KeyPress "Tab", 1
+KeyUp "Ctrl", 1
+
+Next
+
+ExitScript
+
+Else 
+
+
+For i = 1 To L
+Delay 500	
+Call 将进货单复制到进货订单
+SetSimMode 2
+KeyDown "Ctrl", 1
+KeyPress "Tab", 1
+KeyUp "Ctrl", 1
+Delay 500
+MouseWheel 1
+
+
+
+Next
+End If
+End sub
+
+
+
+
+
+Sub 将备注里的复制到附加说明里
+Delay 300
+MoveTo 906, 227
+LeftClick 1
+//点击备注栏
+Delay 300
+SetSimMode 2
+KeyDown 16, 1
+KeyPress 35, 1
+KeyUp 16, 1
+//全选 
+
+Delay 300
+SetSimMode 2	
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+//复制
+
+a1726 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1726
+
+Call 鼠标点到摘要栏
+KeyPress "BackSpace", 1
+SayString "发货 "
+SayString a1726
+
+Delay 300
+MoveTo 768, 225
+LeftClick 1
+//点击附加说明
+
+Delay 300
+SayString a1726
+KeyPress "Home", 1
+
+End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+Sub 在商品拆装单中的上半问部分先中绿色栏
+
+dm_ret = dm.FindColor(6,244,1278,464,"008040-000000",1.0,0,intX,intY)
+If intX >= 0 and intY >= 0 Then 
+MoveTo intx + 50, inty + 8
+LeftClick 1
+End If	
+End Sub
+
+
+Sub 在商品拆装单中下半问部分先中绿色栏
+
+
+
+	
+End Sub
+
+
+
+
+
+
+
+
+Sub 修改仓库
+
+dm_ret = dm.SetDict(0, "汉字7000宋体10号常规.txt")
+Delay 100
+dm_ret = dm.FindStr(0, 169, 208, 297, "仓库", "000000-000000", 1.0, intX, intY)
+If intx > 0 and inty > 0 Then 
+Delay 100	
+MoveTo intx + 60, inty + 3
+LeftClick 1
+Delay 100
+KeyPress "End", 1
+Delay 100
+KeyPress "BackSpace", 8
+Delay 100
+SayString "厂里"
+KeyPress "Enter", 1
+
+End If
+
+
+	
+End Sub 
+
+
+
+
+Sub 在万能查询里开始时间处月份上调2个月
+dm_ret = dm.SetDict(0, "汉字7000宋体10号常规.txt")
+dm_ret = dm.FindStr(331, 492, 579, 559, "开始日期", "000000-000000", 1.0, intX, intY)
+MoveTo intx+100, inty+7
+LeftClick 1
+KeyPress "Down", 1
+KeyPress "Down", 1
+
+	
+End Sub
+
+
+
+
+Sub 微信里的输入谢谢
+KeyPress "BackSpace", 1
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信笑脸.bmp", "000000", 1, 1, intX, intY)
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信笑脸1.bmp", "000000",1, 3, intX1, intY1)
+
+If intx > 0 and intY > 0  Then 
+call 静11
+End If
+
+If intx1 > 0 and intY1 > 0  Then 
+call 静22
+End If
+		
+End Sub
+
+sub 静22
+MoveTo intX1+30, intY1+30
+LeftClick 1
+Delay 500
+//KeyPress "BackSpace", 1
+SayString "谢谢"
+
+End Sub
+
+Sub 静11
+MoveTo intX+30, intY+30
+LeftClick 1
+Delay 500
+
+SayString "谢谢"
+
+End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sub 鼠标点到附加说明栏
+dm_ret = dm.SetDict(0, "汉字7000宋体10号常规.txt")
+dm_ret = dm.FindStr(5,161,855,415, "附加说明", "000000-000000", 1.0, intX, intY)
+If intx > 0 and inty > 0 Then 
+	MoveTo intx+174, inty+6
+	LeftClick 1
+	Delay 100
+	KeyPress "End", 1
+	Delay 20
+	SetSimMode 2
+	KeyDown 16, 1
+	KeyPress 36, 1
+	KeyUp 16, 1
+
+End If
+
+
+
+ 
+End Sub
+
+
+
+Sub 鼠标点到摘要栏
+dm_ret = dm.SetDict(0, "汉字7000宋体10号常规.txt")
+dm_ret = dm.FindStr(4,170,748,428, "摘要", "000000-000000", 1.0, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx+174, inty+6
+LeftClick 1
+Delay 100
+KeyPress "End", 1
+Delay 100
+SetSimMode 2
+KeyDown 16, 1
+KeyPress 36, 1
+KeyUp 16, 1
+
+
+End If
+End Sub
+
+
+
+Sub 当前单位当前商品一年内的经营历程
+Call 复制购买单位位置的名称
+Call 打开万能查询查看单位三个月的经营历程
+
+
+End Sub
+
+Sub 复制购买单位位置的名称
+Delay 200
+MoveTo 246, 205
+LeftDown 1
+Delay 50
+MoveTo 31, 205
+LeftUp 1
+Delay 200
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 200
+End Sub
+
+Sub 打开万能查询查看单位一年的经营历程
+	Delay 200
+	KeyDown 17, 1
+KeyPress 90, 1
+KeyUp 17, 1
+Delay 200
+KeyDown 17, 1
+KeyPress 86, 1
+KeyUp 17, 1
+Delay 200
+KeyPress "Enter", 1
+Delay 200
+MoveTo 554, 522
+LeftClick 1
+Delay 100
+MoveTo 465, 669
+LeftClick 1
+Delay 100
+MoveTo 458, 523
+LeftClick 1
+Delay 100
+SayString "2017"
+Delay 200
+MoveTo 832, 526
+LeftClick 1
+Delay 100
+MoveTo 736, 668
+LeftClick 1
+Delay 100
+MoveTo 784, 612
+LeftClick 1
+Delay 50
+KeyPress "End", 1
+
+	
+End Sub
+
+
+
+
+
+Sub 盼盼222222222222222//其实是盼盼2
+dm_ret = dm.SetDict(0, "9号宋体汉字英文数字.txt")
+
+dm_ret = dm.FindPic(13,217,91,240, "经营历程下的查询时间.bmp", "000000", 0.9, 1, intX12, intY12)
+If intx12 > 0 and inty12 > 0 Then 
+Delay 100
+KeyDown 16, 1
+KeyPress 90, 1
+KeyUp 16, 1
+Else 
+ExitScript
+
+
+End If
+
+
+Delay 100
+Do
+dm_ret = dm.FindPic(31, 177, 584, 373, "摘要.bmp", "000000", 0.9, 1, intX12, intY12)
+If intx12 > 0 and inty12 > 0 Then 
+Goto 盼盼7
+
+End If
+Loop
+Rem 盼盼7
+
+MoveTo 1249, 228
+LeftClick 1
+Delay 100
+
+KeyPress "BackSpace", 3
+Delay 50
+SayString "已付款"
+Delay 200
+
+
+dm_ret = dm.FindStr(995, 635, 1270, 703, "优惠后金额", "000000-000000", 1.0, intX, intY)
+If intx > 0 and inty > 0 Then 
+s = dm.Ocr(intx + 68, inty, intx + 120, inty + 14, "000000-000000", 1.0)
+a = 0
+m = a - s
+MessageBox s
+MessageBox a
+MessageBox m
+
+If m > 0 Then 
+
+dm_ret = dm.FindStr(812,606,1279,727, "优惠金额", "000000-000000", 1.0, intX1, intY1)
+If intx1 > 0 and inty1 > 0 Then 
+MoveTo intx1 + 115, inty1 + 7
+LeftClick 1
+KeyPress "BackSpace", 1
+SayString s
+Delay 200
+KeyPress "F12", 1
+
+	
+End If
+
+ExitScript
+End If
+
+
+
+Delay 200
+MoveTo 384, 672
+LeftClick 1
+Delay 200
+KeyPress "Space", 1
+SayString s
+Delay 100
+KeyDown 17, 1
+KeyDown 18, 1
+KeyPress 90, 1
+KeyUp 18, 1
+KeyUp 17, 1
+Delay 200
+KeyPress "F12", 1	
+End If
+
+Delay 300
+//Call 盼盼20180929
+
+
+For i = 1 To 50
+Delay 1000
+dm_ret = dm.FindColor(0,0,2000,2000,"008040-000000",1.0,0,intX,intY)
+If intX >= 0 and intY >= 0 Then 
+Delay 300
+MoveTo 509, 720
+LeftClick 1
+Delay 300
+MoveTo intx+539, inty+8
+LeftClick 1
+Goto 盼盼201809291552
+End If
+
+next 
+
+Rem 盼盼201809291552
+ExitScript
+		
+End Sub
+
+
+Sub 盼盼2
+dm_ret = dm.SetDict(0, "9号宋体汉字英文数字.txt")
+SetSimMode 2
+
+dm_ret = dm.FindPic(13,217,91,240, "经营历程下的查询时间.bmp", "000000", 0.9, 1, intX12, intY12)
+If intx12 > 0 and inty12 > 0 Then 
+	Delay 100
+	dm_ret = dm.FindPic(418, 222, 1262, 482, "金额无平滑.bmp", "000000", 0.9, 1, intX2020523, intY2020523)
+	If intX2020523 > 0 and intY2020523 > 0 Then 
+		MoveTo intX2020523, intY2020523
+		LeftClick 1
+		Delay 300
+		Call Plugin.Sys.SetCLB("")
+		Delay 100
+		KeyDown 17, 1
+		KeyPress 67, 1
+		KeyUp 17, 1
+		Delay 100
+		a1 = Plugin.sys.GetCLB()'仅限字串
+		TracePrint a1
+		RunApp "C:\Users\4790K\PycharmProjects\untitled\用语音播放剪切板里的文字.pyw"
+	
+	End If
+MoveTo 173, 721
+LeftClick 1
+MoveTo 605, 439
+LeftClick 1
+
+Else 
+	ExitScript
+
+End If
+
+Delay 100
+Do
+dm_ret = dm.FindPic(31, 177, 584, 373, "摘要.bmp", "000000", 0.9, 1, intX12, intY12)
+If intx12 > 0 and inty12 > 0 Then 
+Goto 盼盼7
+End If
+Loop
+Rem 盼盼7
+SetSimMode 2
+Call 判断输入处是否被贴图档住了
+Delay 20
+MoveTo 1249, 228
+LeftClick 1
+Delay 100
+KeyPress "Home", 1
+Delay 50
+KeyDown 16, 1
+KeyPress 35, 1
+KeyUp 16, 1
+Delay 50
+KeyPress "BackSpace", 1
+Delay 500
+
+SayString "已付款"&date&"/"&time
+Delay 500
+
+/*
+dm_ret = dm.FindPic(187, 551, 598, 756, "收款金额边上的三角形.bmp", "000000", 0.9, 1, X202005231556, Y202005231556)
+
+If x202005231556 > 0 and y202005231556 > 0 Then 
+	MoveTo x202005231556+3, y202005231556+2
+	LeftClick 1
+	Delay 300
+	KeyPress "BackSpace", 1
+	SayString a1
+	Delay 200
+	KeyDown 17, 1
+	KeyDown 18, 1
+	KeyPress 90, 1
+	KeyUp 18, 1
+	KeyUp 17, 1
+End If
+*/
+dm_ret = dm.FindPic(0, 597, 335, 711, "收款帐户为空.bmp", "000000", 1.0, 1, X20230630, Y20230630)
+dm_ret = dm.FindPic(5,630,420,707, "付款帐户.bmp", "000000", 1.0, 1, X20230706, Y20230706)
+If x20230630 > 0 or X20230706 > 0 Then 
+	Goto 盼202306301107
+Else
+	RunApp "C:\Users\4790K\PycharmProjects\untitled\用语音播放_已收帐款信息.pyw"	
+	EndScript
+End If
+
+Rem 盼202306301107
+dm_ret = dm.FindPic(0,542,442,726, "管家婆下的账户.bmp", "000000", 1.0, 0, X20230816, Y20230816)
+If x20230816 > 0 and y20230816 > 0 Then 
+	MoveTo x20230816+110,y20230816+8
+	LeftClick 1 	
+End If
+
+//MoveTo 156, 665
+//LeftClick 1
+Delay 100
+SayString "101"
+KeyPress "Enter", 1
+Delay 500
+SayString a1
+Delay 200
+KeyPress "F1", 1
+
+Delay 300
+//Call 盼盼20180929
+
+
+For i = 1 To 50
+Delay 1000
+dm_ret = dm.FindColor(0,0,2000,2000,"008040-000000",1.0,0,intX,intY)
+If intX >= 0 and intY >= 0 Then 
+	Delay 300
+	MoveTo 509, 720
+	LeftClick 1
+	Delay 300
+	MoveTo intx+539, inty+8
+	LeftClick 1
+	Goto 盼盼201809291552
+End If
+
+next 
+
+Rem 盼盼201809291552
+ExitScript
+		
+End Sub
+
+
+Sub 判断输入处是否被贴图档住了
+MoveTo 1224, 230
+//hwnd = dm.GetMousePointWindow()
+hwnd = Plugin.WindowEx5_01.GetMousePointWindow() 
+Delay 20
+TracePrint hwnd
+sText = Plugin.Window.GetText(Hwnd)
+Delay 20
+TracePrint sText
+If sText = "Paster - Snipaste" Then 
+	/*
+	TracePrint "266"
+	MoveTo 1111,782
+	RightClick 1
+	Delay 100
+	dm_ret = dm.FindPic(1018, 400, 1277, 582, "隐藏显示所有贴图.bmp", "000000", 1.0, 0, X2311071242, Y2311071242)
+	If x2311071242 > 0 and y2311071242 > 0 Then 
+		MoveTo x2311071242 + 10, y2311071242 + 4
+		LeftClick 1
+	Else 
+	 	MessageBox "找不到snipaste图标"
+		ExitScript 		
+	End If
+	//MoveTo 1108, 512
+	//LeftClick 1
+	Delay 300
+	*/
+	KeyDown 16, 1
+	KeyPress 114, 1
+	KeyUp 16, 1
+	Delay 200
+End If	
+End Sub
+
+
+
+
+
+
+//Sub 盼盼20180929
+
+//Do 
+//dm_ret = dm.FindColor(0,0,2000,2000,"008040-000000",1.0,0,intX,intY)
+//If intX >= 0 and intY >= 0 Then
+//MoveTo intx+539, inty+8
+//LeftClick 1
+
+//End If
+
+//Loop 
+	
+//End Sub 
+
+
+
+
+
+
+Sub 盼盼6
+Do
+dm_ret = dm.FindColor(48, 272, 1235, 687, "008040-000000", 1.0, 0, intX, intY)
+If intX > 0 and intY > 0 Then 
+MessageBox "d"
+MoveTo intx + 100, inty + 8
+
+LeftClick 1
+Goto 盼盼5
+End If
+		
+Loop	
+
+
+rem 盼盼5
+
+
+End Sub
+
+
+Sub 将进货单复制到进货订单
+Delay 100
+dm_ret = dm.FindPic(19, 150, 1058, 568, "辅助数量.bmp", "000000", 0.9, 3, intX, intY)
+MoveTo intX, intY
+LeftClick 1
+Delay 100
+dm_ret = dm.FindPic(19, 150, 1058, 568, "商品编号.bmp", "000000", 0.9, 3, intX, intY)
+Delay 100
+MoveTo intX, intY
+LeftClick 1
+Delay 100
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 100
+KeyPress "BackSpace", 1
+Delay 100
+KeyPress "Down", 1
+Delay 100
+MoveTo 510, 30
+LeftClick 1
+Delay 500
+
+dm_ret = dm.FindPic(443, 4, 770, 455, "窗口下的进货订单.bmp", "000000", 0.9, 3, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx,inty
+LeftClick 1		
+End If
+Delay 300
+KeyPress "Down", 1
+Delay 300
+dm_ret = dm.FindPic(19, 150, 1058, 568, "商品编号.bmp", "000000", 0.9, 3, intX, intY)
+Delay 100
+MoveTo intX, intY
+LeftClick 1
+Delay 100
+KeyDown 18, 1
+KeyPress 104, 1
+KeyUp 18, 1
+Delay 300
+KeyDown 17, 1
+KeyPress 86, 1
+KeyUp 17, 1
+Delay 300
+KeyPress "Enter", 1
+
+
+End Sub
+
+
+
+Sub 将进货单复制到进货订单3
+Delay 100
+dm_ret = dm.FindPic(19, 150, 1058, 568, "辅助数量.bmp", "000000", 0.9, 3, intX, intY)
+MoveTo intX, intY
+LeftClick 1
+Delay 100
+dm_ret = dm.FindPic(19, 150, 1058, 568, "商品编号.bmp", "000000", 0.9, 3, intX, intY)
+Delay 100
+MoveTo intX, intY
+LeftClick 1
+Delay 100
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 100
+KeyPress "Down", 1
+Delay 100
+MoveTo 510, 30
+LeftClick 1
+Delay 300
+
+dm_ret = dm.FindPic(443, 4, 770, 455, "窗口下的进货订单.bmp", "000000", 0.9, 3, intX, intY)
+If intx > 0 and inty > 0 Then 
+MoveTo intx,inty
+LeftClick 1		
+End If
+Delay 300
+KeyPress "Down", 1
+Delay 300
+dm_ret = dm.FindPic(19, 150, 1058, 568, "商品编号.bmp", "000000", 0.9, 3, intX, intY)
+Delay 100
+MoveTo intX, intY
+LeftClick 1
+Delay 100
+KeyPress "BackSpace", 1
+Delay 300
+KeyDown 17, 1
+KeyPress 86, 1
+KeyUp 17, 1
+Delay 300
+KeyPress "Enter", 1
+
+End Sub
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sub 销量下面的三个点号
+x3 = 400
+FFF=0
+Rem 盼盼202212040942
+a = 282//商品编号 下面黑色线 Y轴坐标  282
+dm_ret = dm.FindPic(x3, 145, 1279, 419, "月无平滑.bmp", "000000", 0.9, 1, X, Y)
+If x > 0 and y > 0 Then 
+dm_ret = dm.FindPic(x, y, 1279, 419, "库2右下的三个点.bmp", "000000", 0.9, 0, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+MoveTo x1, y1
+For i = 0 To 14
+bbbb = i * 19
+dm_ret6 = dm.FindColor(44, a + 9 + bbbb, 125, a + 9 + bbbb+1, "000080-000000", 1.0, 0, intX2, intY2)
+//TracePrint dm_ret6
+//MoveTo intx2, inty2
+If dm_ret6 = 1 Then 
+LeftClick 1
+MoveR 0, 19
+	
+End If
+	
+Next
+
+dm_ret = dm.FindPic(x + 5, 145, 1279, 419, "月无平滑.bmp", "000000", 0.9, 1, X3, Y3)
+If x3 > 0 and y3 > 0 Then 
+	If FFF = 5 Then 
+		ExitScript
+	End If
+	FFF = FFF + 1
+	Goto 盼盼202212040942
+	
+End If
+
+
+End If
+End If
+
+
+
+
+/*
+dm_ret = dm.FindPic(19, 170, 1273, 533, "销量无平滑.bmp", "000000", 0.9, 1, intX12, intY12)
+If intx12 > 0 and inty12 > 0 Then 
+TracePrint 找到了
+MoveTo intx12, inty12
+Delay 200
+dm_ret = dm.FindPic(intx12, inty12,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX13, intY13)
+MoveTo intX13, intY13
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX13, intY13+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX14, intY14)
+MoveTo intX14, intY14
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX14, intY14+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX15, intY15)
+MoveTo intX15, intY15
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX15, intY15+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX16, intY16)
+MoveTo intX16, intY16
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX16, intY16+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX17, intY17)
+MoveTo intX17, intY17
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX17, intY17+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX18, intY18)
+MoveTo intX18, intY18
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX18, intY18+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX19, intY19)
+MoveTo intX19, intY19
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX19, intY19+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX20, intY20)
+MoveTo intX20, intY20
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX20, intY20+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX21, intY21)
+MoveTo intX21, intY21
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX21, intY21+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX22, intY22)
+MoveTo intX22, intY22
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX22, intY22+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX23, intY23)
+MoveTo intX23, intY23
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX23, intY23+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX24, intY24)
+MoveTo intX24, intY24
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX24, intY24+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX25, intY25)
+MoveTo intX25, intY25
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX25, intY25+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX26, intY26)
+MoveTo intX26, intY26
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX26, intY26+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX27, intY27)
+MoveTo intX27, intY27
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intx27, intY27+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX28, intY28)
+MoveTo intX28, intY28
+LeftClick 1
+Delay 200
+dm_ret = dm.FindPic(intX28, intY28+10,1280, 686, "销量下面的三个点号.bmp", "000000", 1, 0, intX29, intY29)
+MoveTo intX29, intY29
+LeftClick 1
+
+Else 
+MessageBox "没找到销量"
+End If*/
+		
+End Sub
+
+
+Sub 微信里的微笑
+
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信笑脸.bmp", "000000", 1, 1, intX, intY)
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信笑脸1.bmp", "000000",1, 3, intX1, intY1)
+
+If intx > 0 and intY > 0  Then 
+//call 静1
+KeyPress "BackSpace", 1
+	
+SayString "[微笑]"
+End If
+
+If intx1 > 0 and intY1 > 0  Then 
+//call 静2
+KeyPress "BackSpace", 1
+
+SayString "[微笑]"
+End If
+Key=WaitKey()    
+If Key = 97 Then 
+KeyPress "BackSpace", 5
+SayString "[握手]"
+ElseIf key = 98 Then
+KeyPress "BackSpace", 5
+SayString "/尴尬"
+
+End If  
+
+
+
+
+
+End Sub
+
+
+
+sub 静2
+MoveTo intX1, intY1
+LeftClick 1
+Delay 500
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信笑脸2.bmp", "000000", 1, 1, intX, intY)
+MoveTo intx, inty
+LeftClick 1
+Delay 200
+KeyPress "Left", 1
+KeyPress "BackSpace", 1
+
+
+End Sub
+
+Sub 静1
+MoveTo intX, intY
+LeftClick 1
+Delay 500
+dm_ret = dm.FindPic(190, 227, 1206, 746, "微信笑脸2.bmp", "000000", 1, 1, intX, intY)
+MoveTo intx, inty
+LeftClick 1
+Delay 200
+KeyPress "Left", 1
+KeyPress "BackSpace", 1
+
+
+End Sub
+
+
+Sub 这是复制售销单位
+MoveTo 232, 207
+LeftDown 1
+Delay 10
+MoveTo 17, 220
+LeftUp 1
+Delay 100
+Call lib.键盘.键盘组合键("Ctrl + C",0)
+
+End sub
+
+Sub 在销售单进货单之类内读取选中的绿色背景内的文字
+Delay 2000
+//依次 分别是 左上，右上，左下，右下。
+dm_ret = dm.FindColor(0, 0, 1279, 1000, "008040", 1.0, 5, intX301, intY301)
+dm_ret = dm.FindColor(0, 0, 1279, 1000, "008040", 1.0, 6, intX1, intY1)
+dm_ret = dm.FindColor(0, 0, 1279, 1000, "008040", 1.0, 7, intX2, intY2)
+dm_ret = dm.FindColor(0, 0, 1279, 1000, "008040", 1.0, 8, intX304, intY304)
+
+s = dm.Ocr(intX301, intY301, intX304, intY304, "000000-000000|ffff7f-000000|000080-000000", 1.0)
+
+TracePrint s
+ 
+//MoveTo intX, intY
+//Delay 50
+//MoveTo intX1, intY1
+//Delay 50
+//MoveTo intX2, intY2
+//Delay 50
+//MoveTo intX3, intY3
+End Sub
+
+
+Sub 点击三角形所在行的商品全名置位
+Delay 200
+
+dm_ret = dm.FindPic(19, 150, 1058, 568, "辅助数量无平滑.bmp", "000000", 0.9, 3, intX, intY)
+
+dm_ret = dm.FindPic(0, 245, 644, 716, "三角形.bmp", "000000", 0.9, 3, intX1, intY1)
+
+MoveTo intx + 20, inty1 + 10
+LeftClick 1
+Delay 100
+
+dm_ret = dm.FindPic(0, 245, 644, 716, "商品全名无平滑.bmp", "000000", 0.9, 3, intX201, intY201)
+
+MoveTo intx201, inty1
+LeftClick 1
+Delay 100
+
+End Sub
+
+Sub 修改仓库为厂里
+	
+dm_ret = dm.FindPic(0, 0, 2000, 2000, "仓库.bmp", "000000", 0.9, 0, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+MoveTo x1, y1
+Delay 500
+End If
+
+For i=1to 50
+MoveTo x1 + 5, y1 + i * 19 + 5
+Delay 300
+LeftClick 1
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+If a1 = "" Then 
+ExitScript 	
+End If
+
+If a1 = "厂里" Then 
+
+Else
+//KeyPress "BackSpace", 1
+SayString "88"
+KeyPress "Enter", 1 
+End If
+
+Next
+
+End Sub
+
+Sub 库存乘定三拆包值
+
+For i=1 to 100 
+dm_ret = dm.FindPic(0, 173, 1280, 687, "三角形.bmp", "000000", 1, 3, X1233, y1233)
+dm_ret = dm.FindPic(0, 173, 1280, 687, "定三拆包用.bmp", "000000", 1, 0, X1234, y1234)
+dm_ret = dm.FindPic(0, 173, 1280, 687, "库1.bmp", "000000", 1, 0, X1235, y1235)
+dm_ret = dm.FindPic(0, 173, 1280, 687, "数量.bmp", "000000", 1, 3, X1236, y1236)
+
+MoveTo x1234, y1233
+LeftClick 1
+Delay 50
+Call Plugin.Sys.SetCLB("")
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+If a1 = "" Then 
+ExitScript	
+End If
+
+Delay 100
+MoveTo x1235, y1233
+LeftClick 1
+Delay 50
+Call Plugin.Sys.SetCLB("")
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+a2 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a2
+If a2 > 0 Then 
+KeyPress "Left", 15
+Delay 200
+KeyPress "BackSpace", 1
+Delay 200
+KeyPress "Down", 1
+Delay 100
+KeyDown 16, 1
+KeyPress 38, 1
+KeyUp 16, 1
+Delay 200
+Else 
+b = - 1  * a2
+c = b * a1
+d = Int(c) + 1
+ 
+TracePrint b
+TracePrint c
+TracePrint d
+Delay 100
+MoveTo x1236, y1233
+LeftClick 1
+Delay 100
+KeyPress "BackSpace", 1
+Delay 100
+SayString D
+Delay 100
+KeyPress "Enter", 1
+Delay 200
+KeyPress "Down", 1
+Delay 200
+	
+End If
+
+
+Next
+
+	
+End Sub
+
+Sub 四月销售乘定三拆包值
+
+For i=1 to 100
+dm_ret = dm.FindPic(0, 173, 1280, 687, "三角形.bmp", "000000", 1, 3, X1233, y1233)
+dm_ret = dm.FindPic(0, 173, 1280, 687, "定三拆包用.bmp", "000000", 1, 0, X1234, y1234)
+dm_ret = dm.FindPic(0, 173, 1280, 687, "4月销量.bmp", "000000", 1, 0, X1235, y1235)
+dm_ret = dm.FindPic(0, 173, 1280, 687, "数量.bmp", "000000", 1, 3, X1236, y1236)
+
+MoveTo x1234, y1233
+LeftClick 1
+Delay 50
+Call Plugin.Sys.SetCLB("")
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+If a1 = "" Then 
+ExitScript	
+End If
+
+Delay 100
+MoveTo x1235, y1233
+LeftClick 1
+Delay 50
+Call Plugin.Sys.SetCLB("")
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+a2 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a2
+
+Delay 200
+D = a1 * a2
+TracePrint d
+MyNumber = Int(d) 
+
+MoveTo x1236, y1233
+LeftClick 1
+Delay 100
+KeyPress "BackSpace", 1
+Delay 100
+SayString MyNumber
+Delay 100
+KeyPress "Enter", 1
+Delay 200
+KeyPress "Down", 1
+Delay 200
+	
+	
+Next
+	
+End Sub
+
+Sub 将微信聊天窗口置顶
+	
+Delay 200
+dm_ret = dm.FindPic(338, 0, 1280, 372, "微信右上角....bmp", "000000", 1, 0, X1, Y1)
+MoveTo X1 + 15, Y1 + 7
+LeftClick 1
+
+
+For i=1 to 5
+Delay 1000
+
+dm_ret = dm.FindPic(634, 26, 1276, 519, "微信里置顶聊天.bmp", "000000", 0.9, 0, X2, Y2)
+If x2 > 0 and y2 > 0 Then 
+MoveTo x2 + 24, y2 + 24
+LeftClick 1
+Delay 200
+MoveTo X1 + 15, Y1 + 7
+LeftClick 1
+
+goto 盼1	
+End If
+
+If i = 2 Then 
+MoveTo X1 + 15, Y1 + 7
+LeftClick 1
+ExitScript	
+End If
+
+
+Next
+
+Rem 盼1
+ExitScript
+
+End Sub
+
+Sub 点击销售单里的库2
+a = 282 //商品编号 下面黑色线 Y轴坐标  282
+dm_ret = dm.FindPic(830, 145, 1279, 419, "库2.bmp", "000000", 0.9, 1, X, Y)
+If x > 0 and y > 0 Then 
+
+dm_ret = dm.FindPic(x, y, 1279, 419, "库2右下的三个点.bmp", "000000", 0.9, 0, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+MoveTo x1, y1
+For i = 0 To 14
+bbbb = i * 19
+dm_ret6 = dm.FindColor(44, a + 9 + bbbb, 125, a + 9 + bbbb+1, "000080-000000", 1.0, 0, intX2, intY2)
+//TracePrint dm_ret6
+If dm_ret6 = 1 Then 
+LeftClick 1
+MoveR 0, 19
+	
+End If
+	
+Next
+End If
+End If
+
+ 
+
+
+End Sub
+
+
+
+Sub 在管家婆下双击行号边的三角形
+dm_ret = dm.FindPic(0, 214, 75, 666, "三角形.bmp", "000000", 0.9, 3, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+MoveTo x1, y1
+LeftDoubleClick 1
+End If
+
+dm_ret = dm.FindPic(0, 214, 75, 666, "三角形2.bmp", "000000", 0.9, 3, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+MoveTo x1, y1
+LeftDoubleClick 1
+End If
+
+
+	
+End Sub
+
+Sub 模糊搜索商品全名
+dm_ret = dm.FindPic(18, 180, 820, 646, "辅助数量无平滑.bmp", "000000", 0.9, 1, X8, Y8)
+
+If x8 > 0 and y8 > 0 Then 
+MoveTo x8, y8
+LeftClick 1
+End If
+Delay 500
+
+SetSimMode 2
+L = InputBox("xxx")
+Dim MyString
+MyString = Split(l, "-", -1, 1)
+' MyString(0) 包含"VBScript"。
+' MyString(1) 包含"is"。
+' MyString(2) 包含 "fun!"。
+TracePrint MyString(0)
+TracePrint MyString(1)
+TracePrint MyString(2)
+TracePrint L
+TracePrint len(MyString(0))
+TracePrint len(MyString(1))
+TracePrint len(MyString(2))
+
+If len(MyString(0)) > 0 Then 
+l1 = MyString(0)
+If l1 = "230" Then 
+l1="平垫"	
+End If
+Else 
+TracePrint "没"
+End If
+
+If len(MyString(1)) > 0 Then 
+l2=MyString(1)
+Else 
+TracePrint "没"
+End If
+
+If len(MyString(2)) > 0 Then 
+l3=MyString(2)
+Else 
+TracePrint "没"
+End If
+
+KeyDown 17, 1
+KeyPress 83, 1
+KeyUp 17, 1
+Delay 500
+
+Do 
+dm_ret = dm.FindPic(0,134,306,341, "商品信息无平滑2.bmp", "000000", 0.9, 1, X1, Y1)
+
+If x1 > 0 and y1 > 0 Then 
+goto 盼202008080923
+End If
+Loop
+
+Rem 盼202008080923
+MoveTo x1, y1
+LeftClick 1
+Delay 300
+MoveTo 660, 421
+LeftClick 1
+Delay 300
+SayString l1
+Delay 300
+MoveTo 646, 480
+LeftClick 1
+Delay 500
+
+MoveTo 1262, 183
+LeftClick 1
+Delay 150
+MoveTo 609, 363
+LeftClick 1
+Delay 100
+//MoveTo 550, 453
+//LeftClick 1
+Do 
+dm_ret = dm.FindPic(457, 324, 641, 494, "全名.bmp", "000000", 0.9, 0, X121, Y121)
+If x121 > 0 and y121 > 0 Then 
+MoveTo x121, y121
+LeftClick 1
+goto 盼121	
+End If
+
+Loop
+Rem 盼121
+
+Delay 40
+MoveTo 708, 363
+LeftClick 1
+
+Delay 40
+MoveTo 532, 537
+LeftClick 1
+KeyPress "End", 1  
+
+SayString l2
+TracePrint l2
+
+KeyPress "Enter", 1
+KeyPress "Enter", 1
+
+KeyPress "End", 1
+
+Delay 1000
+ 
+//If len(MyString(1)) > 0 Then 
+//MyString(1) = l2
+///Else 
+//TracePrint "没"
+//End If
+
+//If len(MyString(1)) > 0 Then 
+//dm_ret = dm.FindPic(1179, 156, 1280, 232, "筛选文字.bmp", "000000", 0.9, 0, X6, Y6)
+//If x6 > 0 and y6 > 0 Then 
+//TracePrint "2"
+//MoveTo x1, y1
+//LeftClick 1
+//Delay 40
+//MoveTo 539, 459
+//LeftClick 1
+//Delay 40
+//MoveTo 752, 362
+//LeftClick 1
+//Delay 40
+//KeyPress "BackSpace", 10
+//Delay 200
+//SayString l2
+//Delay 200
+//KeyPress "Enter", 1
+//KeyPress "Enter", 1
+//ElseIf key = 192 Then 
+//MessageBox "11"
+//End If	
+//End If  
+//End If
+//Delay 500
+
+If len(MyString(2)) > 0 Then 
+dm_ret = dm.FindPic(1179, 156, 1280, 232, "筛选文字.bmp", "000000", 0.9, 0, X7, Y7)
+If x7 > 0 and y7 > 0 Then 
+TracePrint "2"
+MoveTo x7, y7
+LeftClick 1
+Delay 40
+MoveTo 539, 459
+LeftClick 1
+Delay 40
+MoveTo 752, 362
+LeftClick 1
+Delay 40
+KeyPress "BackSpace", 10
+Delay 200
+SayString l3
+Delay 200
+KeyPress "Enter", 1
+KeyPress "Enter", 1
+//ElseIf key = 192 Then 
+//MessageBox "11"
+//End If	
+End If  
+End If
+
+
+	
+End Sub
+
+Sub 在摘要里写下临时欠帐
+dm_ret = dm.FindPic(0, 121, 150, 231, "经营历程无平滑.bmp", "000000", 0.9, 1, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+MoveTo 170, 720
+LeftClick 1
+Delay 100
+KeyDown 18, 1
+KeyPress 79, 1
+KeyUp 18, 1
+Delay 200
+Do
+dm_ret = dm.FindPic(41, 170, 861, 381, "摘要1.bmp", "000000", 0.9, 1, X2, Y2)
+If x2 > 0 and y2 > 0 Then 
+MoveTo x2+35,y2+6
+LeftClick 1
+goto 盼202008101321	
+End If
+Loop 
+Rem 盼202008101321
+KeyPress "Home", 1
+SayString "临时2025欠帐 "
+
+End If	
+End Sub
+
+Sub 用万能查询找出摘要里写有临时欠帐的单据
+Delay 200
+KeyDown 17, 1
+KeyPress 90, 1
+KeyUp 17, 1
+Delay 300
+MoveTo 503, 380
+LeftClick 1
+Delay 200
+SayString "临时欠帐"
+Delay 200
+MoveTo 460, 521
+LeftClick 1
+Delay 200
+KeyPress "Down", 2
+MoveTo 784, 613
+LeftClick 1
+Delay 300
+MoveTo 639, 249
+LeftClick 1
+
+	
+End Sub
+
+
+
+
+Sub 连续复制明细到销售单
+L = InputBox("我尊敬的陈丽波大人，请问您要复制几行？")
+//dm_ret = dm.FindPic(1, 292, 55, 729, "三角形.bmp", "000000", 0.9, 1, X2, Y2)
+//dm_ret = dm.FindPic(0, 213, 1265, 387, "商品编号无平滑.bmp", "000000", 0.9, 1, X1, Y1)
+//If x1 > 0 and y1 > 0 and x2 > 0 and y2 > 0 Then 
+//MoveTo x1, y2
+//LeftClick 1
+//Delay 200
+//end if 
+Dim a(15)
+KeyPress "Left", 8
+Delay 100
+
+For i = 1 To L
+//dm_ret = dm.FindPic(1, 292, 55, 729, "三角形.bmp", "000000", 0.9, 1, X2, Y2)
+//dm_ret = dm.FindPic(0, 213, 1265, 387, "商品编号无平滑.bmp", "000000", 0.9, 1, X1, Y1)
+//If x1 > 0 and y1 > 0 and x2 > 0 and y2 > 0 Then 
+//MoveTo x1, y2
+//LeftClick 1
+//Delay 200
+Call Plugin.Sys.SetCLB("")
+Delay 200
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 100
+a(i) = Plugin.sys.GetCLB()'仅限字串
+TracePrint a(i)
+Delay 100
+KeyPress "Down", 1
+Delay 100
+Next
+
+Delay 200
+dm_ret = dm.FindPic(1, 140, 1277, 195, "四方形里的叉.bmp", "000000", 1, 3, X3, Y3)
+If x3 > 0 and y3 > 0 Then 
+MoveTo x3, y3
+LeftClick 1
+End If
+Do
+dm_ret = dm.FindPic(0,125,409,344, "销售单无平滑.bmp", "000000", 0.9, 1, X77, Y77)
+If x77 > 0 and y77 > 0 Then 
+Goto 盼132
+End If
+
+Loop
+Rem 盼132
+
+dm_ret = dm.FindPic(0, 169, 118, 646, "三角形.bmp", "000000", 0.9, 1, X4, Y4)
+dm_ret = dm.FindPic(0, 226, 685, 319, "商品编号无平滑.bmp", "000000", 0.9, 1, X5, Y5)
+If x4 > 0 and y4 > 0 and x5 > 0 and y5 > 0 Then 
+MoveTo x5, y4
+LeftClick 1
+Delay 300
+End If
+KeyPress "Left", 5
+
+For i = 1 To L
+	
+//dm_ret = dm.FindPic(0, 169, 118, 646, "三角形.bmp", "000000", 0.9, 1, X4, Y4)
+//dm_ret = dm.FindPic(0, 226, 685, 319, "商品编号无平滑.bmp", "000000", 0.9, 1, X5, Y5)
+
+//If x4 > 0 and y4 > 0 and x5 > 0 and y5 > 0 Then 
+//MoveTo x5, y4
+//LeftClick 1
+//Delay 100
+//End If
+
+//Rem 盼1
+//Call Plugin.Sys.SetCLB("")
+//Delay 200
+//KeyDown 17, 1
+//KeyPress 67, 1
+//KeyUp 17, 1
+//Delay 200
+//a2 = Plugin.sys.GetCLB()'仅限字串
+//TracePrint a2
+//If a2 = "" Then 
+//Delay 200
+
+KeyPress "BackSpace", 1
+SayString a(i)
+TracePrint a(i)
+Delay 200
+KeyPress "Enter", 1
+//Else 
+Delay 200
+KeyPress "Down", 1
+Delay 200
+KeyPress "Left", 5
+Delay 200
+Next
+
+
+End Sub
+
+Sub 修改商品名
+	
+
+dm_ret = dm.FindPic(2,130,60,692,"三角形.bmp","000000",1.0,1,intX,intY)
+If intX >= 0 and intY >= 0 Then 
+TracePrint intx
+TracePrint inty
+dm.MoveTo intx + 50, inty + 7
+LeftClick 1
+Delay 50
+dm.MoveTo intx + 190, inty + 7
+dm.LeftClick
+Delay 50
+Call Plugin.Sys.SetCLB("")
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 50
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+If a1 = "" Then 
+ExitScript 
+	
+End If
+
+End If
+Delay 50
+Call Lib.键盘.键盘组合键("Ctrl + C", 0)
+Delay 200
+Call Lib.键盘.键盘组合键("Ctrl + S", 0)
+Delay 200
+MoveTo 361, 725
+Delay 200
+LeftClick 1
+Delay 200
+MoveTo 670, 419
+LeftClick 1
+Delay 200
+Call Lib.键盘.键盘组合键("Ctrl + V", 0)
+Delay 200
+MoveTo 645, 484
+LeftClick 1
+Delay 100
+MoveTo 260, 278
+LeftDoubleClick 1
+
+Rem 盼2
+Do
+Delay 300
+dm_ret = dm.FindPic(299, 89, 533, 205, "商品信息无平滑.bmp", "000000", 0.9, 1, X1, Y1)
+If x1 > 0 and y1 > 0 Then 
+Goto 盼1
+End If
+loop 
+Rem 盼1
+Delay 150
+KeyDown 16, 1
+KeyPress 38, 1
+KeyUp 16, 1
+Delay 150
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 150
+b1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint b1
+
+If a1 = b1 Then 
+KeyPress "Down", 1
+Else 
+MoveTo 904, 110
+Delay 100
+LeftClick 1
+Delay 100
+KeyPress "Down", 1
+Delay 100
+KeyDown 17, 1
+KeyPress 104, 1
+KeyUp 17, 1
+Delay 500
+KeyPress "Num 4", 1
+Goto 盼2
+
+End If
+End Sub
+
+
+Sub 标签机的打印
+Delay 100
+dm_ret = dm.FindPic(129, 115, 322, 155, "cambria2.bmp", "000000", 1.0, 1, X1, Y1)
+dm_ret = dm.FindPic(129, 115, 322, 155, "cambria1.bmp", "000000", 1.0, 1, X2, Y2)
+dm_ret = dm.FindPic(103, 102, 252, 171, "cambria3.bmp", "000000", 1.0, 1, X10, Y10)
+If x1 > 0 or x2 > 0 or x10 > 0 Then 
+	TracePrint "在"
+	KeyDown 17, 1
+	KeyPress 80, 1
+	KeyUp 17, 1
+	Delay 500
+	dm_ret = dm.FindPic(191, 162, 420, 227, "gp-d801-series1.bmp", "000000", 1.0, 1, X3, Y3)
+	If x3 > 0 Then 
+		ExitScript 
+	Else 
+	 	//dm_ret = dm.FindPic(132, 92, 564, 334, "标签票打印机小图标.bmp", "000000", 1.0, 1, X1806, Y1806)
+		//MoveTo x1806+20, y1806-8
+		MoveTo 219,177
+		Delay 50
+		LeftClick 1
+		Delay 300
+		dm_ret = dm.FindPic(192, 167, 480, 464, "gp-d801-series2.bmp", "000000", 1.0, 1, X4, Y4)
+		MoveTo x4, y4
+		LeftClick 1
+	End If
+Else 
+	KeyDown 17, 1
+	KeyPress 80, 1
+	KeyUp 17, 1
+	Delay 500
+	dm_ret = dm.FindPic(191, 162, 420, 227, "gprinter-gp-2120t1.bmp", "000000", 1.0, 1, X5, Y5)
+	If x5 > 0 Then 
+		ExitScript 
+	Else 
+		//dm_ret = dm.FindPic(132, 92, 564, 334, "标签票打印机小图标.bmp", "000000", 1.0, 1, X1808, Y1808)
+		//MoveTo x1808+20, y1808-8
+		MoveTo 219,177
+		Delay 50
+		LeftClick 1
+		Delay 300
+		dm_ret = dm.FindPic(192, 167, 480, 464, "gprinter-gp-2120t2.bmp", "000000", 1.0, 1, X6, Y6)
+		MoveTo x6, y6
+		LeftClick 1	
+		
+	End If
+	
+End If
+		
+End Sub
+
+Sub 批量修改商品产地
+L = InputBox("输入产地信息")
+Delay 200
+
+For i = 1 To 50
+
+Call 修改商品名
+
+Do
+Delay 300
+dm_ret = dm.FindPic(299, 89, 533, 205, "商品信息111无平滑.bmp", "000000", 0.9, 1, X1, Y1)
+
+If x1 > 0 and y1 > 0 Then 
+
+Goto 盼1
+
+End If
+Loop
+
+Rem 盼1
+Delay 200
+
+b1 = Plugin.sys.GetCLB()'仅限字串
+If b1 = "" Then 
+EndScript	
+End If
+
+Delay 300
+KeyDown 16, 1
+KeyPress 38, 1
+KeyUp 16, 1
+Delay 200
+//KeyDown 17, 1
+//KeyPress 67, 1
+//KeyUp 17, 1
+//Delay 200
+Call Plugin.Sys.SetCLB("")
+Delay 100
+KeyDown 17, 1
+KeyPress 67, 1
+KeyUp 17, 1
+Delay 100 
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+
+If b1 = a1 Then 
+Delay 200
+MoveTo 809, 246
+LeftClick 1
+Delay 500
+KeyPress "BackSpace", 15
+Delay 500
+SayString L
+Delay 300
+KeyDown 17, 1
+KeyDown 18, 1
+KeyPress 90, 1
+KeyUp 18, 1
+KeyUp 17, 1
+Delay 300
+KeyPress "Esc", 1
+Delay 300
+KeyPress "Esc", 1
+Delay 800
+KeyPress "Down", 1
+Delay 300	
+End If
+Next	
+End Sub
+
+Sub 分割发货信息的电话号码并提取 
+//分割发货信息的电话号码并提取
+Dim b
+a1 = Plugin.sys.GetCLB()'仅限字串
+TracePrint a1
+b=Split(a1,"-")
+TracePrint b(0)
+TracePrint b(1)
+TracePrint b(2)
+TracePrint b(3)
+c = Right(b(0), 3)
+TracePrint c
+d = c + b(1) + b(2)
+TracePrint d
+Call Plugin.Sys.SetCLB(d)
+End Sub
+
+Sub 移动到定4栏
+MoveTo 690, 204
+LeftClick 1
+	
+	
+End Sub
+
+Sub sql查询中将选中的改为正方形
+	
+dm_ret = dm.FindColor(4, 144, 1271, 716, "3399ff-000000", 1.0, 0, intx1, intY1)
+dm_ret = dm.FindPic(35, 166, 1092, 504, "SQL里的商品全名.bmp", "000000", 0.9, 1, X, Y)
+If x > 0 and y > 0 and intx1 > 0 and inty1 > 0 Then 
+	MoveTo x + 20, inty1 + 5
+	LeftClick 1
+	Delay 50
+	KeyDown 17, 1
+	KeyPress 67, 1
+	KeyUp 17, 1
+	Delay 50
+	Clipboard = Plugin.Sys.GetCLB()
+	a115 = Left(Clipboard, len(Clipboard) - 2)
+	TracePrint a115
+	//Call Plugin.Sys.SetCLB(a115)
+	//title2 = "where ptype.pfullname <> '" & a115 & "' and "
+	title2 = "CASE WHEN ptype.pfullname = '" & a115 & "' THEN '■' ELSE ' ' END AS 空"
+	//CASE WHEN ptype.pfullname = '广蓝自攻钉4*16▲' THEN '▲' ELSE ' ' END AS 空
+	//CASE WHEN ptype.pfullname = '广蓝自攻钉4*16▲' THEN '▲' ELSE ' ' END AS 空
+	hwnd846 = dm.FindWindowSuper("ISQLWWindowClass", 9, 0, "DimensionEdit", 2, 0)//找出要输入到的查询窗口
+	TracePrint hwnd846
+	//title = dm.GetWindowTitle(hwnd846)
+	title = Plugin.Window.GetTextEx(hwnd846, 1)
+	MyString = Replace(title, "DlySale.ktypeid2 as 空空", title2)
+	TracePrint MyString
+	//MessageBox MyString
+	Call Plugin.lxj_Plug.lxj_SendString(hwnd846, MyString)
+	Delay 100
+	KeyPress "F5", 1
+	dsks = 1
+Do Until www = 5 or dsks = 600
+
+dm_ret = dm.FindPic(30,85,1277,662, "SQL里的商品全名.bmp", "000000",1, 0, X435, Y435)
+If X435 > 0 and Y435 > 0 Then 
+	MoveTo x435+25, y435+25
+	LeftClick 1
+	MoveTo x435, y435-25
+	www = 5
+	TracePrint "找到了"
+	
+End If
+Delay 10
+dsks = dsks + 1
+Loop
+	
+End If
+
+End Sub
+
+Sub 和ctrl加2一样但是搜得是备注栏和附一栏
+
+//1.1版本，新增加了 对 规格里的 冲压件和毛毡垫类的搜索//
+//可以通过 用 - 号 来分割进行多次搜索
+//ctrl+alt+d出来的明细这页，规格要放在最后一列
+
+Call Lib.波的命令库.判断是否在管家婆内()
+
+hwnd = Plugin.WindowEx5_01.GetForegroundWindow()
+sPath = Plugin.Window.GetExePath(Hwnd)
+//TracePrint sPath
+
+hwnd9 = dm.GetPointWindow(110, 331)
+TracePrint hwnd9
+//Call Plugin.Sys.SetCLB("句柄号" & hwnd9)
+kkk323 = "句柄号" & hwnd9
+
+hwnd10 = dm.GetPointWindow(158,204)
+bbbkd = dm.GetWindowTitle(hwnd10)//这个是购买单位
+If bbbkd <> "" and bbbkd <> "0"Then 
+	Call Plugin.File.WriteFileEx("C:\eee.txt",bbbkd)
+End If
+
+dm_ret = dm.FindPic(5,166,201,261, "进货1.bmp", "000000", 0.9, 1, X4, Y4)
+If X4 > 0 and y4 > 0 Then 
+	dkndn = "天天"
+	TracePrint "在天天这里"
+End If
+
+If sPath = "C:\Program Files\Microsoft SQL Server\80\Tools\Binn\isqlw.exe" Then 
+	Readret = Plugin.Plug365New.ReadFileText("C:\Users\4790K\Desktop\不常用\上次查询过的购买单位.txt")
+	//TracePrint Readret
+	str = split(Replace(Readret, chr(10), ""), chr(13))
+	//TracePrint str[-2]
+	//bbb = UBound(str)
+	//TracePrint str(UBound(str)-1)
+	bbbkd = str(UBound(str) - 1)
+	TracePrint "上次单位" & bbbkd
+Else 
+	Call Plugin.File.WriteFileEx("C:\Users\4790K\Desktop\棒棒.txt", kkk323)//用按键精灵写入，是一行一行写入
+
+End If
+Call Plugin.File.WriteFileEx("C:\Users\4790K\Desktop\不常用\上次查询过的购买单位.txt", bbbkd)//用按键精灵写入，是一行一行写入
+
+
+xa1 = ""
+xa2 = ""
+xa3 = ""
+If bbbkd = "" Then 
+	MessageBox "错"
+	ExitScript
+End If
+
+L = InputBox("02双头  04盘头  06半圆  08大扁  37自攻  39纤维  78口袋  77自封  50内外  79木梢  70角铁  13内六  230平垫 62 软   82板托  59孔塞  60脚    17沉头  54预埋  67毛毡垫类  45快牙 700冲压件 56159三合一类//和ctrl加2一样但是搜得是备注栏和附一栏")
+L13= InStr(L, "13 ")
+L50 = InStr(L, "50 ")
+L230 = InStr(L, "230 ")
+L200 = InStr(L, "200 ")
+
+If l = 02 Then 
+l = "双头"
+//ElseIf l ="" then
+//ExitScript
+ElseIf l = 04 then
+l = "盘头"
+ElseIf l ="手" then
+l = "半圆十一字  4*"
+ElseIf l = 06 Then
+l = "半圆"
+ElseIf l = 08 Then
+l = "大扁"
+ElseIf l = 37 Then
+l = "自攻"
+ElseIf l = 39 Then
+l = "纤维"
+ElseIf l = 78 Then
+l = "口袋"
+ElseIf l =77 Then
+l = "自封"
+ElseIf l = 50 Then
+l = "内外牙"
+ElseIf l = 79 Then
+l = "木梢"
+ElseIf l = 70 Then
+l = "角铁"
+ElseIf l = 13 Then
+l = "内六"
+ElseIf l = 200 Then
+l = "帽"
+ElseIf l = 230 Then
+l = "平垫"
+ElseIf l = 62 Then
+l = "软"
+ElseIf l = 82 Then
+l = "板托"
+ElseIf l = 59 Then
+l = "孔塞"
+ElseIf l = 60 Then
+l = "脚"
+ElseIf l = 52 Then
+l = "锤"
+ElseIf l = 17 Then
+l = "沉头"
+ElseIf l = 54 Then
+l = "预埋"
+ElseIf l = 67 Then
+bba = 5
+l = "毛毡垫类"
+ElseIf l = 45 Then
+l = "快牙"
+ElseIf l = 700 Then
+bba = 5
+l = "冲压件"
+ElseIf l = 56159 Then
+bba = 5
+l = "三合一类"
+////bba=5时，那么在筛选时，不搜商品全名，在规格里面搜
+End If
+If L50 = 1 Then 
+	L = Replace(L, "50 ", "内外牙 ")
+ElseIf L230 = 1 Then
+	L = Replace(L, "230 ", "平垫 ")
+ElseIf L200 = 1 Then
+	L = Replace(L, "200 ", "帽 ")
+ElseIf L13 = 1 Then
+	L = Replace(L, "13 ", "内六角 ")	
+	
+End If
+
+
+cc = instr(l, " ")
+dd = instr(l, "-")
+If cc > 0 Then 
+	MyString = Split(l, " ")
+ElseIf dd > 0 Then
+	MyString = Split(l, "-")
+ElseIf cc = 0 and dd = 0 Then
+	MyString = Split(l, "")
+End If
+
+TracePrint MyString(0)
+TracePrint UBound(MyString)
+
+xa1 = MyString(0)
+
+If UBound(MyString) = 1 Then 
+	 xa2 = MyString(1)
+End If
+
+If UBound(MyString) = 2 Then 
+	 xa2 = MyString(1)
+	 xa3 = MyString(2)	 
+End If
+
+//dddkdsksd = bbbkd & "-" & l
+//TracePrint dddkdsksd
+//Call Plugin.Sys.SetCLB(dddkdsksd)
+//Delay 100
+//RunApp "C:\Users\4790K\PycharmProjects\untitled\21211221cool.pyw"
+//Delay 100
+
+If dkndn = "天天" Then //天天这里是指是 进货
+要写入到SQL的语句="select ptype.pusercode,DlyBuy.date,btype.bfullname,ptype.pfullname as 商品全名,DlyBuy.ktypeid2 as 一,cast(round(DlyBuy.Assqty,2)as numeric(20,2)),xw_PtypeUnit.Unit1,cast(round(DlyBuy.AssPrice,3)as numeric(20,3)),DlyBuy.comment,Dlyndx.number,Dlyndx.comment"&vbcrlf&_
+"from DlyBuy"&vbcrlf&_
+"left join Dlyndx on DlyBuy.vchcode=Dlyndx.vchcode"&vbcrlf&_
+"left join btype on DlyBuy.btypeid = btype.btypeid"&vbcrlf&_
+"left join ptype on DlyBuy.ptypeid = ptype.ptypeid"&vbcrlf&_
+"left join xw_PtypeUnit on DlyBuy.PtypeId = xw_PtypeUnit.PTypeId AND DlyBuy.unit=xw_PtypeUnit.Ordid"&vbcrlf&_
+"where Dlyndx.redold='F'and btype.bfullname='"&bbbkd&"' and ptype.pfullname LIKE '%"&xa1&"%' AND ptype.pfullname LIKE '%"&xa2&"%' AND ptype.pfullname LIKE '%"&xa3&"%'"&vbcrlf&_
+"order by DlyBuy.date desc;"
+
+goto 标林海涤	
+End If
+
+
+
+要写入到SQL的语句="select ptype.pusercode,DlySale.date,btype.bfullname,ptype.pfullname as 商品全名,DlySale.ktypeid2 as 空空,case when DlySale.qty>0 then cast(round(DlySale.assqty*-1,2)as numeric(20,2)) else cast(round(DlySale.assqty,2)as numeric(20,2)) end,xw_PtypeUnit.Unit1,convert(varchar,cast(round(DlySale.AssPrice,3)as numeric(20,3))),DlySale.comment,Dlyndx.number,Xw_DetailDsf.Xw_Dsf1 as 附一"&vbcrlf&_
+"from DlySale"&vbcrlf&_
+"left join Xw_DetailDsf on DlySale.dlyorder=Xw_DetailDsf.dlyorder"&vbcrlf&_
+"left join Dlyndx on DlySale.vchcode=Dlyndx.vchcode"&vbcrlf&_
+"left join btype on DlySale.btypeid = btype.btypeid"&vbcrlf&_
+"left join ptype on DlySale.ptypeid = ptype.ptypeid"&vbcrlf&_
+"left join xw_PtypeUnit on DlySale.PtypeId = xw_PtypeUnit.PTypeId AND DlySale.unit=xw_PtypeUnit.Ordid"&vbcrlf&_
+"where Dlyndx.redold='F'and btype.bfullname='"&bbbkd&"' AND (DlySale.comment like '%"&xa1&"%' or Xw_DetailDsf.Xw_Dsf1 like '%"&xa1&"%')"&vbcrlf&_
+"order by DlySale.DlyOrder desc;"
+//"where pfullname like '%"&xa1&"%' and pfullname like '%"&xa2&"%' and pfullname like '%"&xa3&"%'"
+
+
+If bba = 5 Then  //bba 这时是 输入了 700冲压件和 56159的 三合一类
+	要写入到SQL的语句="select ptype.pusercode,DlySale.date,btype.bfullname,ptype.pfullname as 商品全名,DlySale.ktypeid2 as 空,cast(round(DlySale.Assqty,2)as numeric(20,2)),xw_PtypeUnit.Unit1,cast(round(DlySale.AssPrice,3)as numeric(20,3)),DlySale.comment,Xw_DetailDsf.Xw_Dsf1 as 附一"&vbcrlf&_
+	"from DlySale"&vbcrlf&_
+	"left join Xw_DetailDsf on DlySale.dlyorder=Xw_DetailDsf.dlyorder"&vbcrlf&_
+	"left join btype on DlySale.btypeid = btype.btypeid"&vbcrlf&_
+	"left join ptype on DlySale.ptypeid = ptype.ptypeid"&vbcrlf&_
+	"left join xw_PtypeUnit on DlySale.PtypeId = xw_PtypeUnit.PTypeId AND DlySale.unit=xw_PtypeUnit.Ordid"&vbcrlf&_
+	"where btype.bfullname='"&bbbkd&"' and ptype.Standard='"&xa1&"'"&vbcrlf&_
+	"order by DlySale.DlyOrder desc;"	
+		
+End If
+
+Rem 标林海涤
+hwnd846 = dm.FindWindowSuper("ISQLWWindowClass", 9, 0, "DimensionEdit", 2, 0)//找出要输入到的查询窗口
+
+//dm_ret = dm.SetWindowState(1854812, 12)
+Hwnd15987 = Plugin.Window.Find("ISQLWWindowClass", 0)//将sql查询窗口激活
+TracePrint Hwnd15987
+dm_ret = dm.SetWindowState(Hwnd15987, 12)//将sql查询窗口激活
+
+
+Call Plugin.lxj_Plug.lxj_SendString(hwnd846, 要写入到SQL的语句)
+
+//dm_ret = dm.SetWindowState(Hwnd15987, 12)
+//Delay 200
+KeyPress "F5", 1
+//Delay 300
+dsks = 1
+Do Until www = 5 or dsks = 600
+//dm_ret = dm.FindPic(0, 75, 857, 723, "SQL三角形的下方某处.bmp", "000000", 0.9, 0, X434, Y434)
+//dm_ret = dm.FindPic(0, 113, 857, 723, "SQL下搜索框左下角三角形.bmp", "000000", 0.9, 0, X434, Y434)
+//If X434 < 0 and Y434 < 0 Then 
+	//dm_ret = dm.FindPic(0, 113, 857, 723, "SQL下搜索框左下角三角形2.bmp", "000000", 0.9, 0, X434, Y434)
+//End If
+//If x432 > 0 and y432 > 0 Then 
+//sql搜索结果左段的1和2.bmp
+dm_ret = dm.FindPic(30,85,1277,662, "SQL里的商品全名.bmp", "000000",1, 0, X435, Y435)
+If X435 > 0 and Y435 > 0 Then 
+	MoveTo x435+25, y435+25
+	LeftClick 1
+	MoveTo x435, y435-25
+	www = 5
+	TracePrint "找到了"
+	
+End If
+Delay 10
+dsks = dsks + 1
+Loop
+
+
+
+	
+	
+End Sub
+
+
+
